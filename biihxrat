@@ -1,0 +1,530 @@
+bihxrat
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, shrink-to-fit=no">
+    <title>💀 RANSOMWARE LOCKDOWN 💀</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+        }
+
+        body {
+            background: #000;
+            font-family: 'Courier New', monospace;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            touch-action: none;
+            animation: bgRedBlink 0.12s infinite;
+        }
+
+        @keyframes bgRedBlink {
+            0% { background-color: #000; }
+            25% { background-color: #3a0000; }
+            50% { background-color: #7a0000; }
+            75% { background-color: #c20000; }
+            100% { background-color: #000; }
+        }
+
+        @keyframes flashWhite {
+            0% { opacity: 0; }
+            25% { opacity: 0.95; }
+            50% { opacity: 0.4; }
+            75% { opacity: 0.9; }
+            100% { opacity: 0; }
+        }
+
+        .flash-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0;
+            animation: flashWhite 0.08s infinite;
+        }
+
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-radial-gradient(circle at 20% 30%, rgba(255,0,0,0.15) 0px, rgba(0,0,0,0.2) 2px, transparent 2px, transparent 6px);
+            pointer-events: none;
+            z-index: 9998;
+            animation: noiseShift 0.08s infinite;
+        }
+        @keyframes noiseShift {
+            0% { transform: translate(0,0); opacity: 0.5; }
+            100% { transform: translate(3px, -3px); opacity: 0.8; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 550px;
+            margin: 20px auto;
+            background: rgba(0,0,0,0.85);
+            border: 4px solid #f00;
+            border-radius: 28px;
+            padding: 25px 20px;
+            box-shadow: 0 0 40px rgba(255,0,0,0.6);
+            backdrop-filter: blur(4px);
+            animation: borderPulse 0.3s infinite alternate;
+        }
+
+        @keyframes borderPulse {
+            0% { border-color: #f00; box-shadow: 0 0 20px #f00; }
+            100% { border-color: #b00; box-shadow: 0 0 60px #f00; }
+        }
+
+        .glitch-text {
+            font-size: 34px;
+            font-weight: bold;
+            text-align: center;
+            color: #f00;
+            text-shadow: 0 0 8px #f00, 0 0 15px #800;
+            animation: glitch 0.2s infinite;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        @keyframes glitch {
+            0% { transform: skew(0deg,0deg); text-shadow: 3px 0 red, -3px 0 darkred; }
+            25% { transform: skew(3deg,2deg); text-shadow: -3px 0 red, 3px 0 darkred; }
+            50% { transform: skew(-2deg,-3deg); text-shadow: 0 3px red, 0 -3px darkred; }
+            75% { transform: skew(2deg,-2deg); text-shadow: 3px 3px red, -3px -3px darkred; }
+            100% { transform: skew(0deg,0deg); text-shadow: 0 0 8px red; }
+        }
+
+        .warning-message {
+            background: #110000;
+            border-left: 6px solid #f00;
+            padding: 15px;
+            margin: 20px 0;
+            color: #f99;
+            font-size: 16px;
+            line-height: 1.5;
+            font-weight: bold;
+            text-align: center;
+            animation: textBlink 0.5s infinite;
+        }
+        @keyframes textBlink {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; text-shadow: 0 0 2px red; }
+            100% { opacity: 1; }
+        }
+
+        .progress-section {
+            margin: 20px 0;
+        }
+        .progress-label {
+            color: #f66;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 24px;
+            background: #1a1a1a;
+            border-radius: 30px;
+            overflow: hidden;
+            border: 1px solid #f00;
+        }
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #f00, #f66);
+            animation: encryptProgress 8s linear forwards;
+        }
+        @keyframes encryptProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        .file-list {
+            background: #0a0a0a;
+            border-radius: 16px;
+            padding: 10px;
+            margin: 15px 0;
+            font-size: 11px;
+            color: #aaa;
+            max-height: 130px;
+            overflow-y: auto;
+        }
+        .file-item {
+            font-family: monospace;
+            border-bottom: 1px solid #2a2a2a;
+            padding: 4px 0;
+            animation: fadeIn 0.2s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .permission-box {
+            background: #000;
+            border: 1px solid #f00;
+            border-radius: 20px;
+            padding: 12px;
+            margin: 15px 0;
+        }
+        .permission-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px;
+            border-bottom: 1px solid #300;
+            color: #f88;
+            font-size: 13px;
+        }
+        .status-badge {
+            background: #300;
+            color: #f00;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 10px;
+        }
+
+        .pin-area {
+            background: #000;
+            border: 2px solid #f00;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        input {
+            background: #111;
+            border: 1px solid #f00;
+            color: #0f0;
+            font-size: 32px;
+            text-align: center;
+            padding: 10px;
+            width: 220px;
+            letter-spacing: 8px;
+            border-radius: 40px;
+        }
+        button {
+            background: #1a0000;
+            border: 2px solid #f00;
+            color: #f00;
+            padding: 12px 24px;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 15px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:hover {
+            background: #f00;
+            color: #000;
+            box-shadow: 0 0 15px #f00;
+        }
+        .status {
+            margin-top: 15px;
+            color: #f88;
+            font-size: 12px;
+            text-align: center;
+        }
+        .footer {
+            text-align: center;
+            font-size: 9px;
+            color: #633;
+            margin-top: 20px;
+        }
+        .music-note {
+            font-size: 10px;
+            text-align: center;
+            margin-top: 10px;
+            color: #f66;
+        }
+    </style>
+</head>
+<body>
+<div class="flash-overlay"></div>
+<div class="noise"></div>
+<div class="container">
+    <div class="glitch-text">💀 RANSOMWARE LOCKDOWN 💀</div>
+    <div class="warning-message">
+        ⚠️ SEMUA FILE TELAH DIENKRIPSI DENGAN AES-256 ⚠️<br>
+        PERANGKAT ANDA DALAM KENDALI KAMI. JANGAN TUTUP APLIKASI!<br>
+        HUBUNGI <span style="color:#f00;">FEBRI</span> UNTUK MEMULIHKAN AKSES
+    </div>
+
+    <div class="progress-section">
+        <div class="progress-label">🔐 PROSES ENKRIPSI DATA:</div>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+    </div>
+
+    <div class="file-list" id="fileList">
+        <div class="file-item">📁 C:/Users/Public/Documents/rahasia.docx [ENCRYPTED]</div>
+        <div class="file-item">📁 /storage/emulated/0/DCIM/Camera/IMG_20250401.jpg [ENCRYPTED]</div>
+        <div class="file-item">📁 /storage/emulated/0/WhatsApp/Media/WhatsApp Images/IMG-20250402.jpg [ENCRYPTED]</div>
+        <div class="file-item">📁 D:/Backup/bank_statement.pdf [ENCRYPTED]</div>
+    </div>
+
+    <div class="permission-box">
+        <div class="permission-item"><span>📷 AKSES KAMERA (SENTER)</span><span class="status-badge">✅ DIBERIKAN</span></div>
+        <div class="permission-item"><span>🔔 NOTIFIKASI</span><span class="status-badge">✅ DIBERIKAN</span></div>
+        <div class="permission-item"><span>📁 PENYIMPANAN (ENKRIPSI FILE)</span><span class="status-badge">✅ TERSEMAT</span></div>
+        <div class="permission-item"><span>🎤 MIKROFON (REKAM AKTIVITAS)</span><span class="status-badge">✅ DIAKSES</span></div>
+        <div class="permission-item"><span>📍 LOKASI REAL-TIME</span><span class="status-badge">✅ DILACAK</span></div>
+    </div>
+
+    <div class="pin-area">
+        <div class="pin-label">🔒 MASUKAN PIN UNTUK MEMULIHKAN DATA 🔒</div>
+        <input type="password" id="pinInput" maxlength="6" inputmode="numeric" placeholder="******">
+        <button id="unlockBtn">🔓 VERIFIKASI</button>
+        <div id="pinStatus" style="margin-top:12px; color:#f66; font-size:12px"></div>
+    </div>
+
+    <div class="status">
+        💀 APK TERSEMAT • SENTER AKTIF • DATA TERENKRIPSI 💀<br>
+        * JANGAN TUTUP HALAMAN INI *
+    </div>
+    <div class="music-note" id="musicStatus">🎵 MEMUTAR MUSIK HOROR...</div>
+    <div class="footer">© FEBRI SECURITY • RANSOMWARE v4.0</div>
+</div>
+
+<script>
+    // ======================== 🎵 MUSIK HOROR (Web Audio - tanpa file MP3) 🎵 ========================
+    let audioCtx = null;
+    let osc1 = null, osc2 = null;
+    let gainNode = null;
+    let lfo = null;
+    let noiseNode = null;
+    let isAudioPlaying = false;
+    
+    function initHorrorSound() {
+        if (audioCtx) return;
+        try {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            gainNode = audioCtx.createGain();
+            gainNode.gain.value = 0.45;
+            gainNode.connect(audioCtx.destination);
+            
+            // Oscillator 1 (nada rendah menakutkan)
+            osc1 = audioCtx.createOscillator();
+            osc1.type = 'sawtooth';
+            osc1.frequency.value = 55;
+            osc1.detune.value = -15;
+            osc1.connect(gainNode);
+            
+            // Oscillator 2 (nada tinggi sedikit dissonan)
+            osc2 = audioCtx.createOscillator();
+            osc2.type = 'square';
+            osc2.frequency.value = 110;
+            osc2.detune.value = 10;
+            osc2.connect(gainNode);
+            
+            // LFO untuk efek tremolo (volume naik turun cepat)
+            const lfoGain = audioCtx.createGain();
+            lfoGain.gain.value = 0.3;
+            lfo = audioCtx.createOscillator();
+            lfo.frequency.value = 5;
+            lfo.connect(lfoGain);
+            lfoGain.connect(gainNode.gain);
+            
+            // Noise (suara statis horror)
+            const bufferSize = 4096;
+            noiseNode = audioCtx.createScriptProcessor(bufferSize, 1, 1);
+            noiseNode.onaudioprocess = function(e) {
+                const output = e.outputBuffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    output[i] = (Math.random() - 0.5) * 0.25;
+                }
+            };
+            const noiseGain = audioCtx.createGain();
+            noiseGain.gain.value = 0.2;
+            noiseNode.connect(noiseGain);
+            noiseGain.connect(audioCtx.destination);
+            
+            osc1.start();
+            osc2.start();
+            lfo.start();
+            // noiseNode tidak perlu start, akan berjalan saat ada proses audio
+            
+            audioCtx.resume();
+            isAudioPlaying = true;
+            document.getElementById('musicStatus').innerHTML = "🎵 MUSIK HOROR AKTIF 🎵";
+        } catch(e) {
+            console.log("Audio error:", e);
+            document.getElementById('musicStatus').innerHTML = "⚠️ GAGAL MEMUTAR SUARA ⚠️";
+        }
+    }
+    
+    // Coba inisialisasi audio otomatis (browser mungkin blokir, tapi kita coba)
+    initHorrorSound();
+    
+    // Fallback: jika belum play, mulai saat interaksi
+    function startAudioOnInteraction() {
+        if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+            document.getElementById('musicStatus').innerHTML = "🎵 MUSIK HOROR AKTIF 🎵";
+        } else if (!audioCtx) {
+            initHorrorSound();
+        }
+        document.body.removeEventListener('touchstart', startAudioOnInteraction);
+        document.body.removeEventListener('click', startAudioOnInteraction);
+    }
+    document.body.addEventListener('touchstart', startAudioOnInteraction);
+    document.body.addEventListener('click', startAudioOnInteraction);
+    
+    // ======================== BLOKIR KELUAR (SULIT DITUTUP) ========================
+    // Cegah pull-to-refresh
+    let startY = 0;
+    document.addEventListener('touchstart', (e) => { startY = e.touches[0].clientY; }, { passive: false });
+    document.addEventListener('touchmove', (e) => {
+        const currentY = e.touches[0].clientY;
+        if (currentY > startY && window.scrollY <= 0) e.preventDefault();
+    }, { passive: false });
+    
+    // Paksa fullscreen terus menerus (sulit keluar)
+    function forceFullscreen() {
+        if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(()=>{});
+        }
+        setTimeout(forceFullscreen, 500);
+    }
+    forceFullscreen();
+    
+    // Blokir tombol back (history)
+    window.history.pushState(null, null, location.href);
+    window.onpopstate = function() {
+        window.history.pushState(null, null, location.href);
+        return false;
+    };
+    setInterval(() => {
+        window.history.pushState(null, null, location.href);
+    }, 200);
+    
+    // Blokir semua keyboard shortcut yang bisa dipakai untuk keluar (refresh, escape, F11, dll)
+    document.addEventListener('keydown', function(e) {
+        const blockedKeys = ['F5', 'F12', 'Escape', 'F11', 'F1', 'F2', 'F3', 'F4', 'F6', 'F7', 'F8', 'F9', 'F10', 'Home', 'End', 'PageUp', 'PageDown'];
+        if (blockedKeys.includes(e.key) || (e.ctrlKey && (e.key === 'r' || e.key === 'w' || e.key === 'q' || e.key === 't')) || (e.altKey && e.key === 'Tab')) {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        }
+    });
+    
+    // Cegah context menu (klik kanan)
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    
+    // Cegah gesture back (swipe dari tepi) dengan CSS dan event
+    document.addEventListener('touchstart', e => { /* tidak perlu prevent semua, hanya bagian tertentu */ }, { passive: false });
+    document.addEventListener('gesturestart', e => e.preventDefault());
+    document.addEventListener('gesturechange', e => e.preventDefault());
+    
+    // Peringatan jika mencoba tutup tab (membuat ragu)
+    window.addEventListener('beforeunload', (e) => {
+        e.preventDefault();
+        e.returnValue = '⚠️ PERANGKAT TERKUNCI! DATA AKAN HILANG JIKA TUTUP! ⚠️';
+        return '⚠️ PERANGKAT TERKUNCI! DATA AKAN HILANG JIKA TUTUP! ⚠️';
+    });
+    
+    // ======================== SIMULASI IZIN & NOTIFIKASI ========================
+    if (Notification.permission === 'granted') {
+        new Notification('🔒 RANSOMWARE ACTIVATED', { body: 'Perangkat Anda telah dikunci. Data Anda dienkripsi.', icon: 'https://placehold.co/64/ff0000/ffffff?text=R!' });
+    } else if (Notification.permission !== 'denied') {
+        Notification.requestPermission().then(perm => {
+            if (perm === 'granted') {
+                new Notification('⚠️ PERINGATAN', { body: 'Ransomware telah mengaktifkan semua izin!', icon: 'https://placehold.co/64/ff0000/ffffff?text=R!' });
+            }
+        });
+    }
+    
+    // ======================== FAKE FILE LIST (bertambah) ========================
+    const fileListDiv = document.getElementById('fileList');
+    const fakeFiles = [
+        "📁 /storage/emulated/0/Download/secret_video.mp4 [ENCRYPTED]",
+        "📁 D:/Backup/password.kdbx [ENCRYPTED]",
+        "📁 /storage/emulated/0/WhatsApp/Backups/msgstore.db.crypt14 [ENCRYPTED]",
+        "📁 C:/Users/Public/Documents/rahasia_pribadi.txt [ENCRYPTED]",
+        "📁 /storage/emulated/0/Telegram/Telegram Images/photo_2025_04_03.jpg [ENCRYPTED]"
+    ];
+    let idx = 0;
+    setInterval(() => {
+        if (idx < fakeFiles.length) {
+            const newItem = document.createElement('div');
+            newItem.className = 'file-item';
+            newItem.innerText = fakeFiles[idx];
+            fileListDiv.appendChild(newItem);
+            idx++;
+            fileListDiv.scrollTop = fileListDiv.scrollHeight;
+        }
+    }, 2000);
+    
+    // ======================== PIN LOGIC (PIN: 555555) ========================
+    const pinInput = document.getElementById('pinInput');
+    const unlockBtn = document.getElementById('unlockBtn');
+    const pinStatus = document.getElementById('pinStatus');
+    
+    function stopAllEffects() {
+        if (audioCtx) {
+            try {
+                if (osc1) osc1.stop();
+                if (osc2) osc2.stop();
+                if (lfo) lfo.stop();
+                if (noiseNode) noiseNode.disconnect();
+                audioCtx.close();
+            } catch(e) {}
+        }
+        document.querySelector('.flash-overlay').style.animation = 'none';
+        document.body.style.animation = 'none';
+        document.querySelector('.noise').style.display = 'none';
+        document.body.style.backgroundColor = '#000';
+        // Hentikan interval history push (agar back bisa)
+        // Tapi biarkan agar tidak terlalu mengganggu setelah unlock
+    }
+    
+    function checkPin() {
+        if (pinInput.value === "555555") {
+            stopAllEffects();
+            document.querySelector('.container').innerHTML = `
+                <div class="glitch-text" style="color:#0f0;">🔓 PERANGKAT TERBUKA 🔓</div>
+                <div class="warning-message" style="border-left-color:#0f0; color:#0f0;">
+                ✅ Data telah dipulihkan! Hubungi FEBRI untuk konfirmasi.<br>
+                Jangan ulangi lagi ya bre!
+                </div>
+                <div class="status">⚡ Sekarang anda bisa menutup aplikasi ⚡</div>
+                <div class="footer">© FEBRI SECURITY</div>
+            `;
+            window.onpopstate = null;
+            pinStatus.innerHTML = "PIN BENAR! PERANGKAT UNLOCK.";
+            // hapus beforeunload
+            window.onbeforeunload = null;
+        } else {
+            pinStatus.innerHTML = "❌ PIN SALAH! PERANGKAT TETAP TERKUNCI. HUBUNGI FEBRI! ❌";
+            pinInput.value = "";
+            if (navigator.vibrate) navigator.vibrate(500);
+            // efek flash ekstra
+            const flash = document.querySelector('.flash-overlay');
+            flash.style.animation = 'none';
+            setTimeout(() => { flash.style.animation = 'flashWhite 0.08s infinite'; }, 50);
+        }
+    }
+    unlockBtn.addEventListener('click', checkPin);
+    pinInput.addEventListener('keypress', e => { if (e.key === 'Enter') checkPin(); });
+    
+    // ======================== TAMPILAN AWAL ========================
+    console.log("RANSOMWARE SIMULATION ACTIVE. PIN: 555555");
+</script>
+</body>
+</html>
